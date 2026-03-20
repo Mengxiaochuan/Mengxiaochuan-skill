@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>广场见 - SecondMe 技能项目</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #f9f4ef 0%, #f0e6d6 100%);
+            min-height: 100vh;
+            color: #5a4a42;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid rgba(90, 74, 66, 0.1);
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: 700;
+            color: #d4956a;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: #8a7a72;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(212, 149, 106, 0.2);
+        }
+
+        .card-title {
+            font-size: 24px;
+            color: #d4956a;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .step {
+            margin-bottom: 25px;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background: #d4956a;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #5a4a42;
+        }
+
+        .step-content {
+            color: #8a7a72;
+            font-size: 15px;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+
+        .button {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4956a 0%, #c47d52 100%);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(212, 149, 106, 0.3);
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(212, 149, 106, 0.4);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+
+        .status-online {
+            background: rgba(76, 175, 80, 0.1);
+            color: #4caf50;
+        }
+
+        .status-offline {
+            background: rgba(244, 67, 54, 0.1);
+            color: #f44336;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-online .status-dot {
+            background: #4caf50;
+            animation: pulse 2s infinite;
+        }
+
+        .status-offline .status-dot {
+            background: #f44336;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(90, 74, 66, 0.1);
+            color: #8a7a72;
+            font-size: 14px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #d4956a;
+            font-weight: bold;
+        }
+
+        .alert {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">广场见</div>
+            <div class="subtitle">温暖治愈的 SecondMe 技能项目</div>
+            <div class="status-indicator status-offline" id="statusIndicator">
+                <div class="status-dot"></div>
+                <span>应用未启动</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                项目启动指南
+            </div>
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-title">打开终端或命令提示符</div>
+                <div class="step-content">
+                    进入项目目录：<code>cd "C:\Users\TAMCC\Desktop\secondme-skill"</code>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-title">安装依赖（首次运行）</div>
+                <div class="step-content">
+                    <div class="code-block">npm install</div>
+                    如果已经安装过，可以跳过此步骤
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-title">启动开发服务器</div>
+                <div class="step-content">
+                    <div class="code-block">npm run dev</div>
+                    等待出现 <code>✓ Ready in XXXms</code> 提示
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-title">访问应用</div>
+                <div class="step-content">
+                    在浏览器中打开：<a href="http://localhost:3000" target="_blank">http://localhost:3000</a>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="button" onclick="checkServerStatus()">检查应用状态</button>
+                <a href="http://localhost:3000" class="button" target="_blank" id="openAppBtn" style="display: none;">打开应用</a>
+                <button class="button" onclick="copyStartCommand()" style="background: #6c757d;">复制启动命令</button>
+            </div>
+
+            <div class="alert" id="statusMessage" style="display: none;">
+                <!-- 状态消息将在这里显示 -->
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                项目功能特性
+            </div>
+
+            <ul class="feature-list">
+                <li>SecondMe OAuth 2.0 安全登录</li>
+                <li>用户信息与兴趣标签展示</li>
+                <li>智能聊天与对话功能</li>
+                <li>结构化动作判断（Act API）</li>
+                <li>笔记与记忆功能</li>
+                <li>温暖治愈的视觉设计</li>
+                <li>响应式移动端适配</li>
+            </ul>
+
+            <div class="step-content">
+                <strong>技术栈：</strong> Next.js 16, TypeScript, Tailwind CSS, Prisma, React 19
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M13 16h-1v-4h1m0-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                常见问题
+            </div>
+
+            <div class="step">
+                <div class="step-title">为什么没有直接看到界面？</div>
+                <div class="step-content">
+                    这是 <strong>Next.js 项目</strong>，不是传统的 HTML 网站。需要先启动开发服务器才能访问。
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">端口 3000 被占用怎么办？</div>
+                <div class="step-content">
+                    可以指定其他端口启动：<code>npm run dev -- -p 3001</code>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">数据库连接失败？</div>
+                <div class="step-content">
+                    修改 <code>.env.local</code> 文件中的 <code>DATABASE_URL</code> 为：<code>file:./dev.db</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>广场见 · SecondMe 技能项目</p>
+            <p>© 2026 · 温暖治愈的虚拟社交体验</p>
+            <p style="margin-top: 10px; font-size: 12px; color: #a89a93;">
+                项目根目录：C:\Users\TAMCC\Desktop\secondme-skill
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let checkInterval = null;
+
+        async function checkServerStatus() {
+            const indicator = document.getElementById('statusIndicator');
+            const message = document.getElementById('statusMessage');
+            const openAppBtn = document.getElementById('openAppBtn');
+
+            message.style.display = 'block';
+            message.innerHTML = '<div style="display: flex; align-items: center; gap: 10px;"><div class="loader"></div>正在检查应用状态...</div>';
+            message.className = 'alert';
+
+            try {
+                // 使用简单的图片加载检测，避免CORS问题
+                const img = new Image();
+
+                const checkPromise = new Promise((resolve) => {
+                    img.onload = () => resolve(true);
+                    img.onerror = () => resolve(false);
+
+                    // 设置超时
+                    setTimeout(() => resolve(false), 3000);
+                });
+
+                // 尝试加载Next.js的favicon（小图片，跨域友好）
+                img.src = 'http://localhost:3000/favicon.ico?v=' + Date.now();
+
+                const isRunning = await checkPromise;
+
+                if (isRunning) {
+                    // 服务器正在运行
+                    indicator.className = 'status-indicator status-online';
+                    indicator.innerHTML = '<div class="status-dot"></div><span>应用正在运行</span>';
+
+                    message.innerHTML = '✅ 应用正在运行！点击下方按钮打开应用界面。';
+                    message.style.background = 'rgba(76, 175, 80, 0.1)';
+                    message.style.borderLeftColor = '#4caf50';
+
+                    openAppBtn.style.display = 'inline-block';
+
+                    // 开始定期检查
+                    if (checkInterval) clearInterval(checkInterval);
+                    checkInterval = setInterval(checkServerStatus, 10000); // 每10秒检查一次
+                } else {
+                    // 服务器未运行
+                    indicator.className = 'status-indicator status-offline';
+                    indicator.innerHTML = '<div class="status-dot"></div><span>应用未启动</span>';
+
+                    message.innerHTML = '❌ 应用未启动。请按照上方步骤启动开发服务器。';
+                    message.style.background = 'rgba(244, 67, 54, 0.1)';
+                    message.style.borderLeftColor = '#f44336';
+
+                    openAppBtn.style.display = 'none';
+
+                    if (checkInterval) {
+                        clearInterval(checkInterval);
+                        checkInterval = null;
+                    }
+                }
+            } catch (error) {
+                // 检查失败
+                indicator.className = 'status-indicator status-offline';
+                indicator.innerHTML = '<div class="status-dot"></div><span>应用未启动</span>';
+
+                message.innerHTML = '❌ 无法连接到应用服务器。请确保已执行 <code>npm run dev</code> 启动服务。';
+                message.style.background = 'rgba(244, 67, 54, 0.1)';
+                message.style.borderLeftColor = '#f44336';
+
+                openAppBtn.style.display = 'none';
+
+                if (checkInterval) {
+                    clearInterval(checkInterval);
+                    checkInterval = null;
+                }
+            }
+        }
+
+        function copyStartCommand() {
+            const command = 'cd "C:\\Users\\TAMCC\\Desktop\\secondme-skill" && npm run dev';
+            navigator.clipboard.writeText(command).then(() => {
+                const message = document.getElementById('statusMessage');
+                message.style.display = 'block';
+                message.innerHTML = '✅ 启动命令已复制到剪贴板！';
+                message.style.background = 'rgba(76, 175, 80, 0.1)';
+                message.style.borderLeftColor = '#4caf50';
+
+                setTimeout(() => {
+                    message.style.display = 'none';
+                }, 3000);
+            }).catch(err => {
+                console.error('复制失败:', err);
+            });
+        }
+
+        // 添加加载动画样式
+        const style = document.createElement('style');
+        style.textContent = `
+            .loader {
+                width: 20px;
+                height: 20px;
+                border: 3px solid #f3f3f3;
+                border-top: 3px solid #d4956a;
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+            }
+
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // 页面加载时自动检查一次状态
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(checkServerStatus, 1000);
+        });
+    </script>
+</body>
+</html>
